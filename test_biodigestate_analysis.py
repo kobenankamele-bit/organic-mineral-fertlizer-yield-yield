@@ -19,7 +19,7 @@ class AnalyzeTests(unittest.TestCase):
         self.assertEqual(biodigestate["mean_yield_t_ha"], 8)
         self.assertEqual(biodigestate["mean_n_kg_ha"], 100)
         self.assertEqual(biodigestate["yield_per_nutrient_kg"], 0.08)
-        self.assertEqual(biodigestate["relative_yield_pct"], 100)
+        self.assertAlmostEqual(biodigestate["relative_yield_pct"], 800 / 7)
 
     def test_handles_zero_nutrient_and_zero_reference_yield(self):
         rows = [
@@ -27,10 +27,22 @@ class AnalyzeTests(unittest.TestCase):
             {"crop": "rice", "treatment": "Biodigestate", "yield_t_ha": "0", "n_kg_ha": "10"},
         ]
         results = analyze(rows)
-        self.assertIsNone(results[0]["yield_per_nutrient_kg"])
-        self.assertIsNone(results[0]["relative_yield_pct"])
-        self.assertEqual(results[1]["yield_per_nutrient_kg"], 0)
-        self.assertIsNone(results[1]["relative_yield_pct"])
+        biodigestate = next(row for row in results if row["treatment"] == "Biodigestate")
+        mineral = next(row for row in results if row["treatment"] == "Mineral")
+        self.assertEqual(biodigestate["yield_per_nutrient_kg"], 0)
+        self.assertIsNone(biodigestate["relative_yield_pct"])
+        self.assertIsNone(mineral["yield_per_nutrient_kg"])
+        self.assertIsNone(mineral["relative_yield_pct"])
+
+    def test_supports_a_different_nutrient_column(self):
+        rows = [
+            {"crop": "wheat", "treatment": "Mineral", "yield_t_ha": "6", "p_kg_ha": "40"},
+            {"crop": "wheat", "treatment": "Biodigestate", "yield_t_ha": "6", "p_kg_ha": "30"},
+        ]
+        results = analyze(rows, nutrient_column="p_kg_ha")
+        biodigestate = next(row for row in results if row["treatment"] == "Biodigestate")
+        self.assertEqual(biodigestate["mean_p_kg_ha"], 30)
+        self.assertEqual(biodigestate["yield_per_nutrient_kg"], 0.2)
 
     def test_requires_reference_for_each_crop(self):
         with self.assertRaisesRegex(ValueError, "no reference treatment"):
