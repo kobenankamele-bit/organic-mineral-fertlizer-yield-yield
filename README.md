@@ -42,7 +42,7 @@ Yield (kg/ha) = (Fruit  weight in kg / Sampled area in meter-square) * 10 000
 
 The data analysis pipeline was divided into three main sections, organized across three separate scripts. 
 
-### Data cleanining (`01_data_cleaning.R`)
+### Data cleaning (`01_data_cleaning.R`)
 
 After importing the raw data, headers are standardized so columns can be reliably referenced, the data frame is reshaped before checking variable classes and types, and individual values are corrected. The cleaning script follows these sequential steps:
 
