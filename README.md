@@ -1,5 +1,14 @@
-# organic-mineral-fertlizer-yield
-Assessing the agronomic potential of biodigestate as an organic fertilizer compared to conventional mineral fertilizers. Includes data analysis on crop yield, nutrient efficiency.
+# Assessing the Agronomic Potential of Biodigestate as an Organic Fertilizer Compared to Conventional Mineral Fertilizers
+
+This repository contains the R data analysis pipeline for a 2024 open-field agronomic trial on cucumber (*Cucumis sativus*) conducted in northeastern Côte d'Ivoire. It evaluates crop yield, vegetative growth, and nutrient efficiency across varying concentrations of anaerobic digestate (methacompost), tested both alone and in combination with conventional mineral fertilizers.
+
+## Repository Structure
+
+To reproduce the analysis, run the scripts in sequential order:
+
+* `01_data_cleaning.R` — Standardizes French/English headers, reshapes wide data to long format, and handles missing or out-of-range values.
+* `02_exploratory_data_analysis.R` — Generates summary statistics, outlier diagnostics, and 4-week growth trend plots.
+* `03_modeling.R` — Filters traits by phenological stage and runs ANOVAs, assumption checks, and non-parametric tests.
 
 # Methods
 
@@ -83,11 +92,11 @@ While exploration statistically describes the data (*'What does the experimental
 pooling leaf count, leaf width, and fruit count into one model, since
 they’re on different scales and answer different questions. For each
 trait:
-    - One-way ANOVA : `value ~ treatment  and two-way ANOVA`
+    - One-way ANOVA : `value ~ treatment `
     - Shapiro-Wilk test on model residuals (normality assumption)
     - Brown-Forsythe test for homogeneity of variance across treatment groups
     - If either assumption is violated, a Kruskal-Wallis test is run as a
-    non-parametric alternative, and that result (not the ANOVA p-value)
+    non-parametric alternative, and that result (not the ANOVA p-value) is reported
     - Tukey HSD post-hoc comparisons when the ANOVA is significant, to
     identify which specific treatment pairs differ
     - Eta-squared as an effect-size measure alongside the p-value
