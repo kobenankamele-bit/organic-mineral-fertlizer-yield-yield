@@ -6,11 +6,10 @@ This repository contains the R data analysis pipeline for a 2024 open-field agro
 
 To reproduce the analysis, run the scripts in sequential order:
 
-* `01_data_cleaning.R` — Standardizes French/English headers, reshapes wide data to long format, and handles missing or out-of-range values.
-* `02_exploratory_data_analysis.R` — Generates summary statistics, outlier diagnostics, and 4-week growth trend plots.
-* `03_modeling.R` — Filters traits by phenological stage and runs ANOVAs, assumption checks, and non-parametric tests.
+* `01_data_cleaning.R`: Standardizes French/English headers, reshapes wide data to long format, and handles missing or out-of-range values.
+* `02_exploratory_data_analysis.R`: Generates summary statistics, outlier diagnostics, and 4-week growth trend plots.
+* `03_modeling.R`: Filters traits by phenological stage and runs ANOVAs, assumption checks, and non-parametric tests.
 
----
 
 # Methods
 
