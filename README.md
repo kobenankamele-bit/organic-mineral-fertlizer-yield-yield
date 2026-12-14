@@ -42,10 +42,14 @@ $$\text{Yield (kg/ha)} = \left(\frac{\text{Fruit weight in kg}}{\text{Sampled ar
 
 **Measured traits (per plant, weekly for 4 weeks) used for data analysis:**
 
-* Leaf count (`nleave`)
-* Leaf width in cm (`wleave`)
-* Fruit count (`nfruit`)
-
+                    "Nombre de feuilles par plantes"= "nleave",
+                    "Largeur des feuille (cm)" = "wleave",
+                    "Nombre de vrille (cm)" = "ntendril",
+                    "Nombre de fleurs (cm)" = "nflower",
+                    "Largeur des fruits(cm)" = "widthfruit",
+                    "Diamètre des fruits (cm)" = "dfruit",
+                    "poids moyens (cm)" = "wfruit",
+                    "nombre de fruits par plantes"= "nfruit"
 ## Data Analysis
 
 The data analysis pipeline is divided into three main sections, organized across three separate scripts.
